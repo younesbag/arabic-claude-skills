@@ -1,0 +1,13 @@
+{
+ "_doc": "THE single source of the narration text. The voice generator gets these lines verbatim (one per line, blank line between beats); ASR checks, word timing, subtitles and on-screen words all read this file. Replace the example with the locked script. keywords = words that MUST be heard exactly (brand/product names, the key verbs); each gets 8 local ASR windows in the voice gate. Optional per line: \"say\" = the respelled/diacritised text the voice ENGINE reads (e.g. «<الكلمة>ْ،» for a misread «<الكلمة>،»), word for word with \"text\" (same word count); \"text\" stays the display text for the screen, subtitles and ASR (references/voice.md › Respell).",
+ "language": "ar",
+ "rate_wps": 2.1,
+ "keywords": ["نموذج", "نتيجة", "حقيقية", "جرّبه"],
+ "lines": [
+  {"id": "L1", "text": "كل يوم أداة جديدة."},
+  {"id": "L2", "text": "وكل أسبوع: نموذج، ميزة، وتحديث."},
+  {"id": "L3", "text": "طيب… وشغلك؟"},
+  {"id": "L4", "text": "تكتب بياناتك… وتطلع لك نتيجة حقيقية."},
+  {"id": "L5", "text": "جرّبه اليوم."}
+ ]
+}

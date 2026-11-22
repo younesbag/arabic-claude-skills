@@ -1,0 +1,60 @@
+{
+ "reference_class": {
+  "_notes": "Thresholds are calibrated on the 9 refs (R01-R09) run with tools/signature.py --fast (camera pass skipped -- none of these metrics need it). Each threshold is chosen so >=7/9 refs pass; the 2 (or fewer) exceptions are listed per metric below. Source data: analysis/_signature_calibration/table.json (2026-09-28 run). Metrics named in WHY_BETTER.md/TEMPLATE_PLAN.md as gaps but NOT gated here (beat_lock_ratio, sharpness_fast_vs_still, hold_push_pct_s_median, hold_push_monotonic_share) are reported by signature.py but intentionally left out of this profile -- see table.md 'not gated' section for why (mostly: this tool's from-scratch reconstruction of sharpness_fast_vs_still does not reproduce the clean ref/ours separation the original (lost) script produced, and beat_lock_ratio/hold_push are noisy at --fast on short clips / with an auto-detected grid instead of the film's real one).",
+  "front_loaded_share": {
+   "min": 0.25,
+   "_notes": "refs sorted 0.09(R04) 0.17(R05) 0.25(R08) 0.28(R02) 0.29(R06) 0.33(R07) 0.35(R03) 0.51(R01) 0.72(R09) -> 7/9 pass, exceptions R04, R05. ours01=0.24 ours02=0.16 ours03=0.11 -> all three FAIL."
+  },
+  "restarts_per_10s": {
+   "max": 1.9,
+   "_notes": "refs sorted 0(R04) 0(R05) 0.78(R09) 1.14(R01) 1.33(R03) 1.83(R06) 1.86(R08) 3.5(R07) 8.75(R02) -> 7/9 pass, exceptions R07, R02. ours01=2.71 ours02=5.11 ours03=2.55 -> all three FAIL."
+  },
+  "near_still_pct": {
+   "max": 40,
+   "_notes": "refs sorted 13.8(R04) 14.4(R03) 22.0(R05) 27.3(R01) 30.0(R02) 32.6(R07) 39.7(R06) 43.3(R08) 56.2(R09) -> 7/9 pass, exceptions R08, R09. ours01=19.9 PASS, ours03=18.0 PASS, ours02=60.2 FAILS."
+  },
+  "longest_still_excl_tail_s": {
+   "max": 1.3,
+   "_notes": "refs sorted 0(R01) 0(R02) 0(R03) 0.73(R09) 0.8(R05) 0.95(R07) 1.28(R04) 1.83(R08) 2.47(R06) -> 7/9 pass, exceptions R08, R06. ours01=1.07 PASS, ours03=0.62 PASS, ours02=1.7 FAILS."
+  },
+  "attack_ms_median": {
+   "max": 400,
+   "_notes": "refs sorted 0(R09) 108.5(R07) 133(R01) 133(R02) 200(R03) 233(R06) 367(R08) 1234.5(R05) 1458.5(R04) -> 7/9 pass, exceptions R05, R04 (both single deliberate slow moves, not snap templates). ours01=350 PASS, ours02=117 PASS, ours03=716.5 FAILS."
+  },
+  "motion_bursts_per_s": {
+   "min": 1.0,
+   "_notes": "refs sorted 0.55(R04) 0.92(R05) 1.06(R06) 1.2(R07) 1.24(R08) 1.33(R09) 1.73(R03) 1.81(R02) 2.46(R01) -> 7/9 pass, exceptions R04, R05. ours01=1.71 ours02=1.11 ours03=1.15 -> none of ours01-03 fail this one (only ours04=0.85 does) -- reported honestly, this metric alone does not separate ours01-03 from the refs."
+  },
+  "visual_events_per_s": {
+   "min": 1.3,
+   "_notes": "refs sorted 0.92(R05) 1.01(R06) 1.3(R04) 1.69(R01) 1.88(R02) 2.17(R08) 2.25(R07) 2.53(R03) 4.21(R09) -> 7/9 pass, exceptions R05, R06. ours01=2.36 ours02=1.68 ours03=2.2 -> none of ours01-03 fail this one (only ours04=1.08 does) -- reported honestly."
+  }
+ },
+ "no_vo_audio": {
+  "_notes": "Checked against all 9 refs (analysis/_signature_calibration/table.json). Only R03 and R07 pass every one of the 5 bounds -- both are explicitly the 'no-VO, music-only, -14 LUFS' films WHY_BETTER.md #1.10 calls out as the target mix. R02/R08 fail on lufs_i (outside -14.5..-13.5). R01/R04/R05/R06 fail lufs_i by a wide margin (R01 clips at -9.0, R04/R06 are 8-14 LU too quiet). R09 (a VO film despite the beat grid) passes lufs_i/centroid/high_share but fails true_peak (-0.7, needs <=-1.0) and lra (4.3, needs <=3) -- consistent with it being VO-mixed, not a no-VO reference.",
+  "lufs_i": {"min": -14.5, "max": -13.5},
+  "true_peak": {"max": -1.0},
+  "lra": {"max": 3},
+  "centroid_hz": {"min": 1700},
+  "high_share_6k": {"min": 0.12}
+ },
+ "no_vo_film": {
+  "_notes": "A music-first (no voice-over) film: the reference motion profile + the no-VO mix + its DECLARED structural hinges all within +-1 f of the beat (skipped when the film declares none -- declare them: grammar.md a5).",
+  "extends": "reference_class",
+  "lufs_i": {"min": -14.5, "max": -13.5},
+  "true_peak": {"max": -1.0},
+  "lra": {"max": 3},
+  "centroid_hz": {"min": 1700},
+  "high_share_6k": {"min": 0.12},
+  "declared.hinge_within_1f_share": {"min": 1.0}
+ },
+ "grammar_gallery": {
+  "_notes": "Gate for the Grammar composition (src/gallery/grammar, a CATALOGUE: 13 screens of 4 tiles + a 4 s finale). It checks what a catalogue can prove: every declared hinge on the beat, the declared springs land with house-range overshoot, the declared stagger is 2-4 f, >= 8 transition kinds, motion peaks lock to the grid (refs R02/R03 2.0-2.1x chance) and screen cuts land on beats. near_still_pct and sharpness_fast_vs_still are REPORTED, not gated: each tile lands by beat 2 and holds until the bar ends (measured on the final 2026-09-28 render: near-still 46 %, sharpness 0.85 -- whole-screen cuts dominate the fast frames; the gallery PASSES all six gated checks). The composed finale is measured separately (grammar.md > Verification).",
+  "declared.hinge_within_1f_share": {"min": 1.0},
+  "declared.track_overshoot_pct_median": {"min": 8, "max": 20},
+  "declared.stagger_median_f": {"min": 2, "max": 4},
+  "declared.transition_kinds": {"min": 8},
+  "beat_lock_ratio": {"min": 1.8},
+  "cuts_on_beat_share": {"min": 0.8}
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "promo-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.522",
+    "@remotion/cli": "4.0.522",
+    "@remotion/fonts": "4.0.522",
+    "@remotion/layout-utils": "4.0.522",
+    "@remotion/motion-blur": "4.0.522",
+    "@remotion/noise": "4.0.522",
+    "@remotion/paths": "4.0.522",
+    "@remotion/renderer": "4.0.522",
+    "@remotion/shapes": "4.0.522",
+    "lucide-react": "0.563.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.522"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "typescript": "5.9.3"
+  }
+}

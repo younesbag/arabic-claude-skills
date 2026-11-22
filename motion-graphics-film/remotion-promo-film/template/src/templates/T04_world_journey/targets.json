@@ -1,0 +1,16 @@
+{
+ "_notes": "T04 world_journey acceptance (TEMPLATE_PLAN §b T04) as tools/signature.py targets. Reference values (R04, analysis/R04/SPEC.md §4/§7): 0 hard cuts, 6 shape-match/zoom hand-offs (f139 f560 f776 f1544 f1856 f1968), near-still 14.4 %, motion restarts 0.2 / 10 s, mean motion 7.14, max single-move scale x5.3 (dive) and x2.08 (fly-over), headline block at identical pixel rows (127-218 / 234-323 px) with headline in 5 f and out 7 f, end card push 0.9 % over 4.7 s, no parked frame > 0.5 s outside the end card. R04 loudness -28 LUFS is NOT copied (our no-VO mix -14). The chrome-row identity, headline 5/7 f and the dive/fly-over scale checks are made by the acceptance script on the rebuild's per-frame tracks (README); the numbers below are the whole-film gate. NOT YET RUN: code-only, not rendered.",
+ "cuts": {"max": 0},
+ "one_frame_cuts": {"max": 0},
+ "declared.transition_kinds": {"min": 7},
+ "declared.track_overshoot_pct_median": {"max": 14},
+ "near_still_pct": {"max": 18},
+ "restarts_per_10s": {"max": 0.5},
+ "longest_still_excl_tail_s": {"max": 0.5},
+ "hold_push_pct_s_median": {"min": 0.15, "max": 2.5},
+ "lufs_i": {"min": -14.7, "max": -13.7},
+ "lra": {"max": 3},
+ "true_peak": {"max": -1.0},
+ "centroid_hz": {"min": 1700},
+ "high_share_6k": {"min": 0.12}
+}
