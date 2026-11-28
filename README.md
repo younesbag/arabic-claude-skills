@@ -66,6 +66,13 @@
 | فيديو شرح بلقطات شاشة حقيقية | تجعل هذه المهارة Claude يصنع معك فيلم شرح عربياً خطوة بخطوة من لقطة شاشة حقيقية متصلة، بتعليق صوتي وترجمة تطابقه حرفياً، وطمس بكسلي لكل بيانات خاصة، وبوابات قياس قبل التسليم. | [moshid.com/skills/tutorial-screen-video-skill](https://moshid.com/skills/tutorial-screen-video-skill) |
 | التعليق الصوتي بصوتك | تجعل هذه المهارة Claude يولّد تعليقاً صوتياً عربياً أو خليجياً بصوتك أنت بعد أن تسجّل مقطعين قصيرين. | [moshid.com/skills/voice-clone-tts-skill](https://moshid.com/skills/voice-clone-tts-skill) |
 
+## أدوات وبيانات مجانية من مُشَيِّد
+
+| الأداة | ما تفعله | الرابط |
+|---|---|---|
+| أسعار أدوات الذكاء الاصطناعي | جدول أسعار ChatGPT وClaude وGemini وCopilot وPerplexity وMidjourney بالدولار والريال والدرهم والجنيه والدينار، مع الضريبة ومصدر كل سعر | [moshid.com/ai-tools-prices](https://moshid.com/ai-tools-prices) |
+| حاسبة تكلفة اشتراكات الذكاء الاصطناعي | تختار أدواتك وعملتك فتعرف ما تدفعه شهرياً وسنوياً، ويمكن تضمينها في موقعك | [moshid.com/ai-cost-calculator](https://moshid.com/ai-cost-calculator) |
+
 ## المزيد
 
 لمهارات وأدلة عملية ثانية بالعربي: **[moshid.com/skills](https://moshid.com/skills)**
